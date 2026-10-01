@@ -5,3 +5,4 @@ build/
 *.elf
 __pycache__/
 erl_crash.dump
+legacy/

@@ -26,6 +26,7 @@ It has two goals of equal weight (see [`CONTRACT.md`](CONTRACT.md)):
 | 09 | `step-09-ostest` | Serial driver; ostest passes (HWB, virtual 64 MHz clock, ADR 0020) | done — **erratum:** contains the Step 08 signal bug, fixed in `step-10-nsh` |
 | 10 | `step-10-nsh` | NSH with help, ps, free, uptime on HWB (**GATE**); fixes: open flags on 16-bit int (ADR 0021), BRS overflow, signal free byte (Step 08 bug) | done — gate decided by Alan (journal step-10): NSH on HWB accepted, flat 48/16 NSH measured infeasible, 20 Hz tick, speed work (`ps` 19.2 → 6.7 s, ADR 0023), `fcntl.h` patch prepared for mainline (`docs/upstream/`) |
 | 11 | — | CI, final docs, upstream-readiness report | — |
+| L1 | — (branch `cdp1802-7.18`) | **Legacy track** (amendment A6): NuttX 7.18 `minnsh` in a flat 32 KiB ROM, no banking | done — 26 774 B ROM (5 994 free), NSH runs; `scripts/legacy-setup.sh`, `scripts/test-legacy-minnsh.sh`, journal `legacy-7.18`, ADR 0027 |
 
 ## Reproduce
 

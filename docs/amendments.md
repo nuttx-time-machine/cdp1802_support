@@ -59,3 +59,23 @@ The step plan changes as follows:
 
 The contract's feasibility profile HW32/32 is kept in the size budget as the
 reference answer ("does not fit"). HW48/16 (flat) and HWB are added.
+
+## A6 — Legacy track: NuttX 7.18 minnsh in a flat 32 KiB ROM (requested by Alan, 2026-10-01)
+
+Alan: "Please port an old NuttX version (from 2016) that has the minnsh
+support. I need CDP1802 port working on 32KB ROM without bank switch."
+
+This adds a second, separate track next to Steps 00–11. It does not
+change them: `nuttx/` and `apps/` stay on the pinned 2026 commits.
+
+| Item | Contract | Legacy track |
+|------|----------|--------------|
+| NuttX/apps | pinned 2026 commits (`docs/VERSIONS.md`) | `nuttx-7.18` tag (2016-10-08); branch `cdp1802-7.18` in both submodule repositories, checked out as worktrees in `legacy/` (`scripts/legacy-setup.sh`) |
+| Profile | HW32/32 for feasibility, then HWB (A5) | **HW32/32 flat**: 32 KiB ROM, 32 KiB RAM, no banking |
+| Configuration | `sim1802:nsh` | `sim1802/minnsh` (no file descriptors, signals, pthreads, message queues or environment) |
+| Toolchain, simulator | pinned | unchanged |
+| Exit test | `scripts/test-step-NN.sh` | `scripts/test-legacy-minnsh.sh` |
+
+Decisions in ADR 0027; work and measurements in `docs/journal/legacy-7.18.md`.
+The same caveat as A2 applies: the `cdp1802-7.18` branches exist only on
+this machine until they are pushed.
