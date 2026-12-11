@@ -16,6 +16,7 @@ has a status: **Proposed** (waiting for Alan), **Accepted** or **Rejected**.
 - **Why:** creating public forks and pushing to them is an outward-facing action. The agent does not take it without Alan's approval (§10: no contacting third parties or publishing).
 - **Consequence (important):** until the branches are pushed somewhere, a *fresh* clone of the meta repo cannot fetch the port commits, which breaks §5.7 reproducibility for other machines. On this machine everything reproduces.
 - **To resolve:** Alan creates the forks (e.g. `github.com/acassis/nuttx`) and pushes `cdp1802-port`. The agent then runs `git submodule set-url` in one commit.
+- **Resolved (2026-12-11):** the branches `cdp1802-port` and `cdp1802-7.18` are published unchanged on https://github.com/nuttx-time-machine/cdp1802-nuttx and https://github.com/nuttx-time-machine/cdp1802-nuttx-apps, and `.gitmodules` points at them. Because they are the original commits, every step tag's submodule SHAs are fetchable as recorded. The `cdp1802` and `master` branches of `cdp1802-nuttx` are the same port rebased onto a newer upstream; no step tag uses them.
 
 ## A3 — Toolchain triplet spelling (**Accepted with change** by Alan, 2026-09-29)
 
@@ -42,6 +43,10 @@ has a status: **Proposed** (waiting for Alan), **Accepted** or **Rejected**.
   simulator from the submodule working tree (`SIM_SRC=simulator`).
 - To publish: push `cdp1802-nuttx` to the new repository, then
   `git submodule set-url simulator <url>` and commit. Nothing else changes.
+- **Resolved (2026-12-11):** `cdp1802-nuttx` is published unchanged on
+  https://github.com/nuttx-time-machine/sim1802 and `.gitmodules` points there. That repository's `master` holds
+  the same tree as commits with other SHAs; `SIM_SHA` and the step tags use
+  the `cdp1802-nuttx` branch.
 
 ## A5 — Revised plan after the Step 04 gate (Accepted by Alan, 2026-09-29: options A, B, C and a 48/16 profile)
 
@@ -77,5 +82,5 @@ change them: `nuttx/` and `apps/` stay on the pinned 2026 commits.
 | Exit test | `scripts/test-step-NN.sh` | `scripts/test-legacy-minnsh.sh` |
 
 Decisions in ADR 0027; work and measurements in `docs/journal/legacy-7.18.md`.
-The same caveat as A2 applies: the `cdp1802-7.18` branches exist only on
-this machine until they are pushed.
+The `cdp1802-7.18` branches are published on the A2 forks; in a fresh clone
+`scripts/legacy-setup.sh` checks them out from the submodules' `origin`.

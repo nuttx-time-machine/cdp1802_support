@@ -43,9 +43,10 @@ git checkout step-NN-<name> && git submodule update   # go to any step
 Once NuttX builds (Step 05 onward), these commands are added:
 `scripts/build.sh <board:config>` and `scripts/run.sh <elf>`.
 
-> **Note:** see [amendment A2](docs/amendments.md). Until the `cdp1802-port`
-> branches are pushed to public forks, the submodule commits exist only on the
-> machine where the port is developed.
+> **Note:** the submodules come from forks ([amendments A2, A4](docs/amendments.md)):
+> `nuttx/` from [cdp1802-nuttx](https://github.com/nuttx-time-machine/cdp1802-nuttx) and `apps/` from
+> [cdp1802-nuttx-apps](https://github.com/nuttx-time-machine/cdp1802-nuttx-apps), branch `cdp1802-port` (legacy track:
+> `cdp1802-7.18`); `simulator/` from [sim1802](https://github.com/nuttx-time-machine/sim1802), branch `cdp1802-nuttx`.
 
 ## How to read this repository as a course
 

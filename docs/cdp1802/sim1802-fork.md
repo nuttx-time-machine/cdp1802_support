@@ -2,8 +2,8 @@
 
 Decision: [ADR 0003](../adr/0003-simulator-strategy.md) (accepted by Alan).
 Location: the `simulator/` submodule, branch `cdp1802-nuttx`, based on
-mikpe/sim1802 `3b28ed21695b`. The fork is local only for now: Alan will
-publish it and then `git submodule set-url simulator <url>` (amendment A4).
+mikpe/sim1802 `3b28ed21695b`, published at
+https://github.com/nuttx-time-machine/sim1802 (amendment A4).
 Its README documents the interface. This page records *why* each change
 exists and how it was verified.
 

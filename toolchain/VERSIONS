@@ -22,8 +22,9 @@ LIBC_SHA=833e87f23663be5a958e2f805a163c6630ef5c51
 
 # sim1802 simulator (Apache-2.0, written in Erlang), cdp1802-nuttx fork
 # (ADR 0003): cycle timing, deterministic timer, console input.  The fork
-# lives in the simulator/ submodule; it is not published yet (amendment A4),
-# so it is built from the submodule, which must be checked out at SIM_SHA.
+# is published at https://github.com/nuttx-time-machine/sim1802,
+# branch cdp1802-nuttx (amendment A4); it is built from the simulator/
+# submodule, which must be checked out at SIM_SHA.
 SIM_SRC=simulator
 SIM_BRANCH=cdp1802-nuttx
 SIM_SHA=f195be317cbe77000fe63b3533ec04c41a514506

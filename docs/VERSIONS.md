@@ -9,6 +9,13 @@ Both repositories were freshly cloned from GitHub on 2026-09-29 (no local
 mirror or pre-existing checkout was reused). The `cdp1802-port` branches start
 at the base commits above. Port commits sit on top of them.
 
+The port branches are published on forks, which `.gitmodules` points at
+(amendment A2): `cdp1802-port` and `cdp1802-7.18` of
+https://github.com/nuttx-time-machine/cdp1802-nuttx and
+https://github.com/nuttx-time-machine/cdp1802-nuttx-apps. The `cdp1802` and `master` branches of
+`cdp1802-nuttx` are the same port rebased onto a newer upstream; no step tag
+uses them.
+
 The *exact* NuttX/apps commit that belongs to each step is the submodule SHA
 recorded in the meta-repo commit behind that step's tag (`git ls-tree <tag> nuttx apps`).
 
