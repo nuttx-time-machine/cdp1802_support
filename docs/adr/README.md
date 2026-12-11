@@ -50,3 +50,5 @@ step tag that depends on it was not objected to. The agent writes new ADRs as
 | [0024](0024-small-configurations.md) | Small configurations: minimal console driver, board-started NSH, sim1802:nshflat | Proposed (agent) |
 | [0025](0025-no-posix-compliant.md) | Common code: CONFIG_NO_POSIX_COMPLIANT (32-bit time, no large files, printf without long long via CONFIG_LIBC_LONG_LONG) | Proposed — requested by Alan; common-code change needs his review |
 | [0026](0026-seqlock-16bit.md) | Common code: tick seqlock sequence kept in uint32_t (system hung after 65 536 ticks on 16-bit int) | Proposed — bug fix, needs Alan's review; upstream patch prepared |
+| [0027](0027-legacy-nuttx-7.18-minnsh.md) | Legacy track: NuttX 7.18 with minnsh in a flat 32 KiB ROM (amendment A6) | Accepted — requested by Alan |
+| [0028](0028-toolchain-source-forks.md) | Toolchain sources fetched from forks that keep the pinned commits reachable (mikpe rebases his branches) | Accepted — requested by Alan |

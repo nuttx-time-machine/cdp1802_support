@@ -4,20 +4,28 @@
 
 TARGET=cdp1802-unknown-elf
 
-# GNU binutils, mikpe's CDP1802 port (branch cdp1802, tracks binutils master)
-BINUTILS_URL=https://github.com/mikpe/binutils-gdb.git
-BINUTILS_BRANCH=cdp1802
+# GNU binutils, mikpe's CDP1802 port (upstream:
+# https://github.com/mikpe/binutils-gdb, branch cdp1802, which tracks binutils
+# master and is rebased).  Fetched from a fork whose branch nuttx-cdp1802-pin
+# keeps BINUTILS_SHA reachable (ADR 0028).
+BINUTILS_URL=https://github.com/nuttx-time-machine/cdp1802-binutils-gdb.git
+BINUTILS_BRANCH=nuttx-cdp1802-pin
 BINUTILS_SHA=27ba481c4dcf21e09f1703d0c03c4d173f92ac74
 
-# GCC, mikpe's CDP1802 port (branch gcc15-cdp1802, C only, soft-float)
-GCC_URL=https://github.com/mikpe/gcc.git
-GCC_BRANCH=gcc15-cdp1802
+# GCC, mikpe's CDP1802 port, C only, soft-float (upstream:
+# https://github.com/mikpe/gcc, branch gcc15-cdp1802, which is rebased).
+# Fetched from a fork whose branch nuttx-cdp1802-pin keeps GCC_SHA reachable
+# (ADR 0028).
+GCC_URL=https://github.com/nuttx-time-machine/cdp1802-gcc.git
+GCC_BRANCH=nuttx-cdp1802-pin
 GCC_SHA=8b18811140eab695e6e4badf79108732d5f64c30
 
 # mikpe's tiny libc (GPL-3.0). Used ONLY for toolchain validation programs
-# (Step 01); it is never linked into NuttX. See docs/adr/0002.
-LIBC_URL=https://github.com/mikpe/cdp1802-elf-libc.git
-LIBC_BRANCH=master
+# (Step 01); it is never linked into NuttX. See docs/adr/0002.  Upstream:
+# https://github.com/mikpe/cdp1802-elf-libc, branch master; fetched from a
+# fork whose branch nuttx-cdp1802-pin keeps LIBC_SHA reachable (ADR 0028).
+LIBC_URL=https://github.com/nuttx-time-machine/cdp1802-elf-libc.git
+LIBC_BRANCH=nuttx-cdp1802-pin
 LIBC_SHA=833e87f23663be5a958e2f805a163c6630ef5c51
 
 # sim1802 simulator (Apache-2.0, written in Erlang), cdp1802-nuttx fork
